@@ -79,7 +79,7 @@ const views = {
     target: [0, 0.04, 0],
     kicker: 'SELECTED PROJECTS',
     title: '项目展示结果，\n也呈现解决过程。',
-    intro: '涵盖企业系统、独立交付的会员官网、AI 数据分析与物联网监测。',
+    intro: '涵盖企业管理、会员服务、AI 学习助手、数据分析与物联网监测。',
   },
   experience: {
     label: '实习经历',
@@ -348,6 +348,13 @@ function ProjectList() {
               <span><strong>{project.name}</strong><small>{project.type}</small></span>
               <span className="project-toggle">{isOpen ? '收起' : '展开'}</span>
             </button>
+            {project.url && (
+              <a className="project-site" href={project.url} target="_blank" rel="noopener noreferrer"
+                aria-label={`访问${project.name}官网（需登录，在新窗口打开）`}>
+                {new URL(project.url).hostname}
+                <span>访问官网（需登录）<ArrowUpRight size={15} weight="bold" /></span>
+              </a>
+            )}
             {isOpen && (
               <div className="project-detail">
                 {project.role && <div className="project-role">{project.role}</div>}

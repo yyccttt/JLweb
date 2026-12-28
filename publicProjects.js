@@ -1,6 +1,19 @@
 // Both the portfolio and the resume assistant use these public descriptions.
 export const publicProjects = [
   {
+    name: '知阶学习助手',
+    type: '贵州高考自习室',
+    url: 'https://zhijietiku.cn/',
+    summary: '面向贵州高考考生，将随堂练习、历年真题和 AI 答疑放在同一学习平台，覆盖数学、物理、化学、生物和地理。',
+    work: [
+      '按年份和科目组织真题，在浏览器中保存练习进度，方便考生继续上次的练习。',
+      '接入 DeepSeek，结合题目、图表说明和近期对话生成解答，支持围绕同一道题连续追问。',
+      '开发题库管理和学习统计后台，支持编辑试题、管理账号和按科目查看答题情况。',
+    ],
+    outcomes: ['通过 GitHub Actions 自动构建、测试并部署到阿里云。测试失败时停止发布，上线检查失败时自动尝试回滚。'],
+    stack: ['Vue 3', 'Pinia', 'Vite', 'Node.js', 'SQLite', 'DeepSeek', 'GitHub Actions', '阿里云'],
+  },
+  {
     name: 'Signal Desk',
     type: 'AI 美股行情分析工作台',
     summary: '将行情快照整理成中英文分析报告，支持同时对比 2 至 5 只股票，方便用户核对不同标的的价格变化和成交量。',
