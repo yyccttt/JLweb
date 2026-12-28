@@ -15,6 +15,7 @@ import {
   Play,
   X,
 } from '@phosphor-icons/react'
+import { publicProjects } from '../publicProjects.js'
 const Scene3D = lazy(() => import('./Scene3D.jsx'))
 const CHAT_API_URL = import.meta.env.VITE_CHAT_API_URL || 'https://jlweb-resume-ai.onrender.com/api/chat'
 const GITHUB_ACCESS_API_URL = import.meta.env.VITE_GITHUB_ACCESS_API_URL || 'https://jlweb-resume-ai.onrender.com/api/github-access'
@@ -78,7 +79,7 @@ const views = {
     target: [0, 0.04, 0],
     kicker: 'SELECTED PROJECTS',
     title: '项目展示结果，\n也呈现解决过程。',
-    intro: '聚焦企业业务系统、商业 Web 产品与 3D 交互体验。',
+    intro: '涵盖企业系统、独立交付的会员官网、AI 数据分析与物联网监测。',
   },
   experience: {
     label: '实习经历',
@@ -192,6 +193,7 @@ const projects = [
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'Shopify', 'Stripe', 'Render'],
   },
+  ...publicProjects,
   {
     name: '酒酿智能检测系统',
     type: '软硬件结合的 AIoT 数据分析平台',
@@ -203,17 +205,6 @@ const projects = [
       '项目曾用于全国大学生计算机设计大赛及“挑战杯”竞赛。',
     ],
     stack: ['ESP32', '温度传感器', '酒精浓度传感器', 'pH 传感器', '数据可视化', 'AI 数据分析', '智能问答'],
-  },
-  {
-    name: 'JLweb',
-    type: '3D 交互式个人简历',
-    summary: '以全屏数字人物模型为视觉主体，通过镜头切换展示个人能力与项目经历。',
-    work: [
-      '完成 GLB 模型加载、灯光调校、拖动观察和响应式页面布局。',
-      '为不同简历模块设置独立镜头，实现导航与视角联动。',
-      '配置 GitHub Actions 和 GitHub Pages 自动构建部署。',
-    ],
-    stack: ['React', 'Vite', 'Three.js', 'React Three Fiber', 'Drei', 'GLB'],
   },
   {
     name: 'AI 内容工作流',
@@ -244,10 +235,11 @@ const projects = [
 ]
 
 const skillGroups = [
+  { name: 'AI 应用开发', items: ['DeepSeek API', '多轮对话', '结构化分析', '规则降级'] },
   { name: 'AI 编程工具', items: ['Codex', 'Cursor', 'Grok', 'ZCode', 'Claude Code'] },
   { name: 'AI 内容制作', items: ['LibTV', '即梦', '可灵', 'AI 短视频', '提示词设计'] },
-  { name: '开发与数据', items: ['Python', 'Flask', 'SQL Server', 'SQLAlchemy', 'Pandas', 'OpenPyXL'] },
-  { name: '前端与 3D', items: ['JavaScript', 'React', 'Next.js', 'Three.js', 'HTML', 'CSS'] },
+  { name: '后端与数据', items: ['Python', 'FastAPI', 'Flask', 'Node.js', 'Express', 'WebSocket', 'SQL Server', 'PostgreSQL', 'SQLAlchemy', 'Pandas', 'OpenPyXL'] },
+  { name: '前端与 3D', items: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue 3', 'ECharts', 'Three.js', 'HTML', 'CSS'] },
   { name: '企业应用', items: ['钉钉后台管理', '钉钉应用开发', '用友 U8 ERP', 'Shopify', 'REST API'] },
   { name: '工程协作', items: ['Git', 'GitHub', 'Gitee', 'Issue / PR', 'GitHub Actions', 'Render'] },
 ]
@@ -429,8 +421,8 @@ function PanelContent({ activeView }) {
   if (activeView === 'profile') {
     return (
       <div className="profile-copy">
-        <p>我叫袁诚，毕业于遵义医科大学信息与计算科学专业，预计 2027 年毕业。具备企业业务系统、会员管理平台及 3D Web 项目开发实践。</p>
-        <p>理解能力和动手能力较强，重视需求分析与实际解决问题的能力。希望将对 AI 工具和开发流程的熟悉转化为可落地的产品，用 AI 解决身边的真实问题。</p>
+        <p>我叫袁诚，就读于遵义医科大学信息与计算科学专业，预计 2027 年毕业。实习期间，我从生产一线了解业务，参与制造企业管理系统开发，也独立对接客户并交付了 LifeNuva 会员官网。</p>
+        <p>我喜欢把 AI 用在具体问题上。在 Signal Desk 中，我用 DeepSeek 整理行情数据，也写了备用分析规则，让模型暂时不可用时，用户仍能查看指标和计算结果。</p>
         <div className="career-grid">
           <section>
             <h2>求职方向</h2>
@@ -689,7 +681,7 @@ export default function App() {
     <main className="experience-shell">
       <header className="site-header">
         <button type="button" className="wordmark" onClick={() => handleViewChange('profile')}>YUAN<span>CHENG</span></button>
-        <p>计算机专业 / 全栈开发 / 3D WEB</p>
+        <p>AI 应用开发 / 全栈开发 / 3D WEB</p>
       </header>
       <div className="scene-layer" aria-label="袁诚的 3D 人物模型">
         <div className="scene-placeholder" aria-hidden="true" />

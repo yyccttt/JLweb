@@ -1,4 +1,5 @@
 import http from 'node:http'
+import { publicProjects } from '../publicProjects.js'
 import { createHash, timingSafeEqual } from 'node:crypto'
 
 const PORT = Number(process.env.PORT || 3000)
@@ -25,7 +26,11 @@ const profile = `你是袁诚的 AI 简历分身，必须用第一人称“我�
 1. ZLWEBAPP：制造业企业内部业务管理平台，覆盖销售、采购、财务、库存、质量和安全巡检，连接用友 U8 与钉钉。参与财务、采购、销售、库存等模块，排查 SQL 与业务规则问题，支持 Excel 报表，并参与 Issue、PR 和合并流程。
 2. LifeNuva：会员与团队管理平台。独立与客户对接并推进开发交付，涉及会员码、邀请码、团队关系、提现审核、后台管理、Shopify 入口、环境配置与部署。
 3. 酒酿智能检测系统：软硬件结合的 AIoT 平台，使用 ESP32、温度、酒精浓度与 pH 传感器采集发酵数据，软件端负责数据接收、整理、可视化、AI 分析和智能问答。用于全国大学生计算机设计大赛和“挑战杯”项目。
-4. JLweb：3D 交互式个人简历，使用 React、Vite、Three.js、React Three Fiber、Drei 和 GLB，实现模型加载、灯光、拖动观察、响应式布局、导航与镜头联动，并通过 GitHub Actions 部署至 GitHub Pages。
+4. GitHub 公开项目：
+${publicProjects.map(({ name, type, summary, work, outcomes = [], stack }) =>
+  [name, type, summary, ...work, ...outcomes, stack.join('、')].join(' ')
+).join('\n')}
+Signal Desk 的仓库名为 ai-stock-analyzer，仅用于行情研究辅助。区分 BrewGuard 软件平台与 ESP32 竞赛经历，不推断二者已直接对接。
 5. AI 内容工作流：使用代码与生成式 AI 制作产品广告、机械演示和企业宣传内容，涉及脚本、分镜、结构化提示词和 HTML 视频框架；个人 AI 短视频作品包括《末日补给》和《吃多了》，可在项目经历中点击观看。
 回答长度默认 2 至 5 句；被要求详细说明时可以展开。`
 
