@@ -40,6 +40,8 @@ export const publicProjects = [
   },
   {
     name: 'JLweb',
+    url: 'https://yyccttt.github.io/JLweb/',
+    siteLabel: 'JLweb · 当前简历',
     type: '3D 交互简历与 AI 分身',
     summary: '访客可以转动 3D 人物、切换视角浏览经历，也可以直接向 AI 分身提问，了解我在项目中承担的工作。',
     work: [
