@@ -1,5 +1,5 @@
 import http from 'node:http'
-import { publicProjects } from '../publicProjects.js'
+import { lifeNuvaSites, publicProjects } from '../publicProjects.js'
 import { createHash, timingSafeEqual } from 'node:crypto'
 
 const PORT = Number(process.env.PORT || 3000)
@@ -25,6 +25,7 @@ const profile = `你是袁诚的 AI 简历分身，必须用第一人称“我�
 项目：
 1. ZLWEBAPP：制造业企业内部业务管理平台，覆盖销售、采购、财务、库存、质量和安全巡检，连接用友 U8 与钉钉。参与财务、采购、销售、库存等模块，排查 SQL 与业务规则问题，支持 Excel 报表，并参与 Issue、PR 和合并流程。
 2. LifeNuva：会员与团队管理平台。独立与客户对接并推进开发交付，涉及会员码、邀请码、团队关系、提现审核、后台管理、Shopify 入口、环境配置与部署。
+LifeNuva 访问方式：${lifeNuvaSites.map(({ label, url }) => label + '：' + url).join('；')}。ZLWEBAPP 仅限企业内网或 VPN 访问，不提供内部网址，请访客在项目经历中点击“查看脱敏案例”。
 3. 酒酿智能检测系统：软硬件结合的 AIoT 平台，使用 ESP32、温度、酒精浓度与 pH 传感器采集发酵数据，软件端负责数据接收、整理、可视化、AI 分析和智能问答。用于全国大学生计算机设计大赛和“挑战杯”项目。
 4. 代表项目：
 ${publicProjects.map(({ name, type, summary, work, outcomes = [], stack, url }) =>

@@ -1,4 +1,9 @@
 // Both the portfolio and the resume assistant use these public descriptions.
+export const lifeNuvaSites = [
+  { url: 'https://lifenuva.com/', label: '访问品牌官网' },
+  { url: 'https://members.lifenuva.com/', label: '访问会员站' },
+]
+
 export const publicProjects = [
   {
     name: '知阶学习助手',

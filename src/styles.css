@@ -214,6 +214,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .project-heading { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1rem; border: 0; color: var(--ink); background: transparent; text-align: left; cursor: pointer; }
 .project-heading strong, .project-heading small { display: block; }
 .project-site { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem; margin: 0 .85rem .65rem; min-height: 44px; border-top: 1px solid var(--hairline); color: var(--accent-deep); font-size: .7rem; font-weight: 750; text-decoration: none; }
+.project-item button.project-site { width: calc(100% - 1.7rem); padding: 0; background: transparent; border: 0; border-top: 1px solid var(--hairline); cursor: pointer; }
 .project-site span { display: inline-flex; align-items: center; }
 .project-site:hover, .project-site:focus-visible { text-decoration: underline; }
 .project-heading strong { font-size: .84rem; font-weight: 850; }

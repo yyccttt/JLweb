@@ -15,7 +15,7 @@ import {
   Play,
   X,
 } from '@phosphor-icons/react'
-import { publicProjects } from '../publicProjects.js'
+import { lifeNuvaSites, publicProjects } from '../publicProjects.js'
 const Scene3D = lazy(() => import('./Scene3D.jsx'))
 const CHAT_API_URL = import.meta.env.VITE_CHAT_API_URL || 'https://jlweb-resume-ai.onrender.com/api/chat'
 const GITHUB_ACCESS_API_URL = import.meta.env.VITE_GITHUB_ACCESS_API_URL || 'https://jlweb-resume-ai.onrender.com/api/github-access'
@@ -119,6 +119,7 @@ const views = {
 const projects = [
   {
     name: 'ZLWEBAPP',
+    internal: true,
     type: '制造企业一体化业务管理平台',
     summary: '参与制造企业内部管理平台的需求分析、功能开发与持续维护，围绕生产、采购、销售、财务、质量、仓储、安全及绩效等业务场景，推进原有 Excel 与人工协作流程的数字化改造。',
     role: '全栈开发 · 需求对接 · 系统维护',
@@ -167,6 +168,7 @@ const projects = [
   },
   {
     name: 'LifeNuva',
+    sites: lifeNuvaSites,
     type: '会员与团队管理平台',
     summary: '根据客户需求独立完成的品牌官网与会员业务系统，覆盖会员注册激活、订单、积分奖励、团队关系、身份审核、提现、报表及运营后台，并与 Shopify 订单及折扣能力连接。',
     role: '独立全栈开发 · 客户需求对接 · 部署交付',
@@ -338,6 +340,14 @@ function VideoShowcase({ videos }) {
 
 function ProjectList() {
   const [expanded, setExpanded] = useState(-1)
+  const examplesRef = useRef(null)
+  const showExamples = (index) => {
+    setExpanded(index)
+    requestAnimationFrame(() => {
+      examplesRef.current?.focus({ preventScroll: true })
+      examplesRef.current?.scrollIntoView({ block: 'start' })
+    })
+  }
   return (
     <div className="project-list">
       {projects.map((project, index) => {
@@ -348,13 +358,19 @@ function ProjectList() {
               <span><strong>{project.name}</strong><small>{project.type}</small></span>
               <span className="project-toggle">{isOpen ? '收起' : '展开'}</span>
             </button>
-            {project.url && (
-              <a className="project-site" href={project.url} target="_blank" rel="noopener noreferrer"
-                aria-label={`访问${project.name}官网（${project.requiresLogin ? '需登录，' : ''}在新窗口打开）`}>
-                {project.siteLabel || new URL(project.url).hostname}
-                <span>访问官网{project.requiresLogin && '（需登录）'}<ArrowUpRight size={15} weight="bold" /></span>
-              </a>
+            {project.internal && (
+              <button className="project-site" type="button" onClick={() => showExamples(index)}>
+                <span><LockKey size={15} />企业内网</span>
+                查看脱敏案例 ↓
+              </button>
             )}
+            {(project.sites ?? (project.url ? [project] : [])).map(({ url, siteLabel, label = '访问官网', requiresLogin }) => (
+              <a key={url} className="project-site" href={url} target="_blank" rel="noopener noreferrer"
+                aria-label={`${project.name}：${label}（${requiresLogin ? '需登录，' : ''}在新窗口打开）`}>
+                {siteLabel || new URL(url).hostname}
+                <span>{label}{requiresLogin && '（需登录）'}<ArrowUpRight size={15} weight="bold" /></span>
+              </a>
+            ))}
             {isOpen && (
               <div className="project-detail">
                 {project.role && <div className="project-role">{project.role}</div>}
@@ -369,7 +385,7 @@ function ProjectList() {
                   </>
                 )}
                 {project.showcases && (
-                  <section className="project-examples" aria-label="代表性功能案例">
+                  <section ref={examplesRef} tabIndex={-1} className="project-examples" aria-label="代表性功能案例">
                     <div className="project-examples-heading">
                       <div><span>部分展示</span><strong>代表性功能案例</strong></div>
                       <p>{project.examplesNote || '以下为项目的部分代表性功能案例，更多能力请结合项目介绍与个人职责查看。'}</p>
