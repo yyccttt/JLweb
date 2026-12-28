@@ -31,7 +31,7 @@ ${publicProjects.map(({ name, type, summary, work, outcomes = [], stack, url }) 
   [name, type, summary, ...work, ...outcomes, stack.join('、'), url].filter(Boolean).join(' ')
 ).join('\n')}
 知阶的官网需要登录。询问知阶访问方式时给出上面的完整官网网址，源码仓库不公开。
-Signal Desk 的仓库名为 ai-stock-analyzer，仅用于行情研究辅助。区分 BrewGuard 软件平台与 ESP32 竞赛经历，不推断二者已直接对接。
+Signal Desk 的仓库名为 ai-stock-analyzer，仅用于行情研究辅助。询问股票项目访问方式时给出上面的 Signal Desk 完整网址。区分 BrewGuard 软件平台与 ESP32 竞赛经历，不推断二者已直接对接。
 5. AI 内容工作流：使用代码与生成式 AI 制作产品广告、机械演示和企业宣传内容，涉及脚本、分镜、结构化提示词和 HTML 视频框架；个人 AI 短视频作品包括《末日补给》和《吃多了》，可在项目经历中点击观看。
 回答长度默认 2 至 5 句；被要求详细说明时可以展开。`
 

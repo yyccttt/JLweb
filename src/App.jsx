@@ -350,9 +350,9 @@ function ProjectList() {
             </button>
             {project.url && (
               <a className="project-site" href={project.url} target="_blank" rel="noopener noreferrer"
-                aria-label={`访问${project.name}官网（需登录，在新窗口打开）`}>
-                {new URL(project.url).hostname}
-                <span>访问官网（需登录）<ArrowUpRight size={15} weight="bold" /></span>
+                aria-label={`访问${project.name}官网（${project.requiresLogin ? '需登录，' : ''}在新窗口打开）`}>
+                {project.siteLabel || new URL(project.url).hostname}
+                <span>访问官网{project.requiresLogin && '（需登录）'}<ArrowUpRight size={15} weight="bold" /></span>
               </a>
             )}
             {isOpen && (

@@ -4,6 +4,7 @@ export const publicProjects = [
     name: '知阶学习助手',
     type: '贵州高考自习室',
     url: 'https://zhijietiku.cn/',
+    requiresLogin: true,
     summary: '面向贵州高考考生，将随堂练习、历年真题和 AI 答疑放在同一学习平台，覆盖数学、物理、化学、生物和地理。',
     work: [
       '按年份和科目组织真题，在浏览器中保存练习进度，方便考生继续上次的练习。',
@@ -15,6 +16,8 @@ export const publicProjects = [
   },
   {
     name: 'Signal Desk',
+    url: 'https://ai-stock-analyzer-frontend-mgio.onrender.com/',
+    siteLabel: 'Signal Desk',
     type: 'AI 美股行情分析工作台',
     summary: '将行情快照整理成中英文分析报告，支持同时对比 2 至 5 只股票，方便用户核对不同标的的价格变化和成交量。',
     work: [
