@@ -20,6 +20,20 @@ export const publicProjects = [
     stack: ['Vue 3', 'Pinia', 'Vite', 'Node.js', 'SQLite', 'DeepSeek', 'GitHub Actions', '阿里云'],
   },
   {
+    name: 'BrewWise',
+    type: '酿造实验管理与 AI 知识助手',
+    url: 'https://brewwise.zhijietiku.cn/',
+    label: '体验 BrewWise',
+    summary: '面向酿造学习者，把配方、操作记录和传感器曲线放在同一个实验批次里，方便复盘发酵过程。在线演示默认使用模拟数据。',
+    work: [
+      '开发酒类知识库，接入 DeepSeek，让用户围绕当前酒款提问并查看参考资料。',
+      '支持导入和导出 BeerJSON 配方，按批次记录发酵阶段、异常处理过程和实验结果。',
+      '开发 ESP32 数据接收接口，在手机和电脑上展示温度、pH 和 CO₂ 浓度趋势，支持查看告警和导出监测数据。',
+    ],
+    outcomes: ['部署到阿里云独立子域名，使用 GitHub Actions 自动测试和发布。新版本启动检查失败时自动回滚。'],
+    stack: ['React', 'Vite', 'Node.js', 'WebGL', 'GSAP', 'DeepSeek', 'ESP32', 'GitHub Actions', '阿里云'],
+  },
+  {
     name: 'Signal Desk',
     url: 'https://ai-stock-analyzer-frontend-mgio.onrender.com/',
     siteLabel: 'Signal Desk',
